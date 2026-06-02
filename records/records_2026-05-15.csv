@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778817600,2026-05-15,David Taylor,2021,Chevrolet,Equinox,1290,W4CFFX,166230,Brake Pad Replacement,148.27
+1778817601,2026-05-15,Matthew White,2003,Hyundai,Sonata,8434,A83SOA,119656,Coolant Flush,270.32
+1778817602,2026-05-15,David Taylor,2009,Ford,Fusion,3633,7J6CCU,190003,Wheel Alignment,200.49
+1778817603,2026-05-15,Thomas Thomas,2014,Hyundai,Elantra,4903,J2NEBY,12063,Battery Replacement,323.60
+1778817604,2026-05-15,Patricia Harris,2001,Hyundai,Tucson,5959,9PA7TU,5726,Spark Plug Replacement,204.29

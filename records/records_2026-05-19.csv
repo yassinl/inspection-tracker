@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779163200,2026-05-19,Joshua Martin,2000,Ford,Mustang,5214,71ANAX,48119,Annual Inspection - Fail,314.04
+1779163201,2026-05-19,James Anderson,2013,Hyundai,Elantra,9099,XVCZP4,120504,Tire Rotation,192.24
+1779163202,2026-05-19,Patricia Harris,2006,Jeep,Wrangler,9577,E5Q8NJ,112807,Annual Inspection - Fail,306.19
+1779163203,2026-05-19,Emily Davis,2008,Hyundai,Sonata,9538,OOPDWA,106534,Wheel Alignment,240.76
+1779163204,2026-05-19,Matthew White,2025,Toyota,Highlander,9212,BR3UM5,126923,Annual Inspection - Pass,369.06

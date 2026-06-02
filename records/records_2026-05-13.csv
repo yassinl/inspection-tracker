@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778644800,2026-05-13,Patricia Harris,2017,Chevrolet,Silverado,2882,TK7DNT,79210,Brake Pad Replacement,79.62
+1778644801,2026-05-13,Sarah Miller,2025,Honda,Odyssey,2766,820XIR,199267,Air Filter Replacement,422.54
+1778644802,2026-05-13,Christopher Lee,2020,Hyundai,Tucson,7961,2E45TG,195613,Coolant Flush,176.54
+1778644803,2026-05-13,Sarah Miller,2013,Toyota,Corolla,3870,9ZOJVZ,181187,Air Filter Replacement,236.09
+1778644804,2026-05-13,Barbara Jackson,2022,Hyundai,Santa Fe,1671,S8HW9E,163578,Annual Inspection - Fail,457.37

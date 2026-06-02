@@ -1,0 +1,39 @@
+# Folders to ignore
+.idea
+.vscode
+__pycache__/
+
+# Environment files
+.env
+.venv
+
+# Notebook checkpoints
+.ipynb_checkpoints
+
+# Target directories
+/target/
+
+# Debug directories
+/debug/
+
+# Node modules
+/node_modules/
+
+# SvelteKit directories
+/.svelte-kit/
+
+# Build directories
+/build/
+
+# MCP JSON file
+mcp.json
+
+# GraphCast specific files
+graphcast/workspace/data/
+graphcast/workspace/stats/
+graphcast/workspace/results/
+graphcast/workspace/*.npz
+graphcast/workspace/*.nc
+graphcast/workspace/archive/
+predictions.zarr/
+*.zarr/ .env

@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1780200000,2026-05-31,Christopher Lee,2016,Toyota,Tacoma,1174,V4N54R,135729,Oil Change,58.30
+1780200001,2026-05-31,Robert Brown,2020,Honda,Accord,7187,XV1TLM,138897,Brake Pad Replacement,445.81
+1780200002,2026-05-31,Robert Brown,2018,Toyota,RAV4,6373,QZVUP0,7542,Brake Pad Replacement,390.18
+1780200003,2026-05-31,Christopher Lee,2012,Chevrolet,Tahoe,5215,48YKDU,60883,Annual Inspection - Pass,338.47
+1780200004,2026-05-31,John Doe,2008,Toyota,Corolla,4819,ISGGUJ,129288,Oil Change,170.90

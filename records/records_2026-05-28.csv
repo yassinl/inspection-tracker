@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779940800,2026-05-28,Thomas Thomas,2010,Ford,Fusion,1732,XHRNWF,31057,Coolant Flush,362.68
+1779940801,2026-05-28,David Taylor,2024,Nissan,Sentra,5420,CNWJPC,102204,Air Filter Replacement,470.24
+1779940802,2026-05-28,Emily Davis,2008,Nissan,Altima,4214,R4GM12,119791,Tire Rotation,41.35
+1779940803,2026-05-28,Linda Moore,2015,Jeep,Compass,9281,56NZW5,163776,Brake Pad Replacement,478.53
+1779940804,2026-05-28,Barbara Jackson,2003,Nissan,Rogue,4208,B1J1J9,125564,Oil Change,259.13

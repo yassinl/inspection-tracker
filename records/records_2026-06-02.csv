@@ -1,0 +1,3 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1717315200000,2026-06-02,John Doe,2020,Toyota,Camry,1234,ABC-1234,45000,Annual Inspection - Pass,50.00
+1717315300000,2026-06-02,Jane Smith,2018,Honda,Civic,5678,XYZ-5678,62000,Oil Change and Brake Check,120.00

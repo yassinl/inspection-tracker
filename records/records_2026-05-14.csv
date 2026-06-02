@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778731200,2026-05-14,John Doe,2022,Hyundai,Tucson,3886,GDGMYC,162367,Annual Inspection - Pass,420.24
+1778731201,2026-05-14,Jane Smith,2008,Chevrolet,Tahoe,1974,IMJZMF,18793,Air Filter Replacement,102.72
+1778731202,2026-05-14,Michael Wilson,2023,Ford,Fusion,7483,31XEI4,38335,Spark Plug Replacement,290.26
+1778731203,2026-05-14,Jane Smith,2014,Toyota,Highlander,8487,Q0TOPO,11153,Spark Plug Replacement,184.59
+1778731204,2026-05-14,James Anderson,2006,Nissan,Frontier,6576,OXSWDU,35798,Oil Change,365.55

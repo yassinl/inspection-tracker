@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778558400,2026-05-12,Joshua Martin,2019,Toyota,Highlander,2822,DGMQQB,147004,Coolant Flush,25.05
+1778558401,2026-05-12,James Anderson,2006,Honda,Odyssey,3510,PIEGP8,173939,Spark Plug Replacement,196.60
+1778558402,2026-05-12,Joshua Martin,2008,Jeep,Grand Cherokee,3956,3TYT61,6325,Air Filter Replacement,282.42
+1778558403,2026-05-12,Emily Davis,2003,Ford,Mustang,5132,NBX8ZG,198253,Spark Plug Replacement,105.83
+1778558404,2026-05-12,Linda Moore,2006,Honda,Civic,9608,SO2WBY,5237,Spark Plug Replacement,164.84

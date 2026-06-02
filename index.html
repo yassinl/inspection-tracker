@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virginia Inspection Record Manager</title>
+<style>
+  :root {
+    --bg-color: #f4f4f9;
+    --text-color: #333;
+    --border-color: #ccc;
+    --primary-color: #0056b3;
+    --header-bg: #fff;
+    --row-alt: #f9f9f9;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    font-size: 16px;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--header-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  h1, h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+  }
+  nav {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  button:hover {
+    background-color: #004494;
+  }
+  .view {
+    display: none;
+  }
+  .view.active {
+    display: block;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+  th {
+    background-color: #eee;
+  }
+  tr:nth-child(even) {
+    background-color: var(--row-alt);
+  }
+  .totals {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+  }
+  .date-filter {
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Virginia Inspection Record Manager</h1>
+  <nav>
+    <button onclick="showView('entryView')">New Record</button>
+    <button onclick="showView('dailyView')">Daily View</button>
+    <button onclick="showView('weeklyView')">Weekly View</button>
+    <button onclick="exportCSV()">Export CSV</button>
+    <input type="file" id="importFile" style="display: none;" onchange="importCSV(event)" accept=".csv">
+    <button onclick="document.getElementById('importFile').click()">Import CSV</button>
+  </nav>
+
+  <!-- ENTRY VIEW -->
+  <div id="entryView" class="view active">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+      <h2 style="margin: 0;">Inspection Record Entry</h2>
+      <div style="display: flex; gap: 10px;">
+        <button onclick="navRecord(-1)" style="background-color: #6c757d; padding: 8px 12px; font-size: 14px;">&larr; Prev Record</button>
+        <button onclick="navRecord(1)" style="background-color: #6c757d; padding: 8px 12px; font-size: 14px;">Next Record &rarr;</button>
+      </div>
+    </div>
+    <form id="entryForm" onsubmit="event.preventDefault();">
+      <div class="form-group">
+        <label for="date">Date</label>
+        <div style="display: flex; gap: 5px; align-items: stretch;">
+          <input type="date" id="date" required style="width: auto; flex-grow: 1; height: 40px; margin: 0;">
+          <button type="button" onclick="changeEntryDate(-1)" style="background-color: #007bff; width: 60px; display: flex; align-items: center; justify-content: center; font-size: 18px; padding: 0;">&larr;</button>
+          <button type="button" onclick="changeEntryDate(1)" style="background-color: #007bff; width: 60px; display: flex; align-items: center; justify-content: center; font-size: 18px; padding: 0;">&rarr;</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="customerName">Customer Name</label>
+        <input type="text" id="customerName" required>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 80px;">
+          <label for="year">Year</label>
+          <input type="number" id="year" required>
+        </div>
+        <div class="form-group" style="flex: 2; min-width: 150px;">
+          <label for="make">Make</label>
+          <input type="text" id="make" required>
+        </div>
+        <div class="form-group" style="flex: 2; min-width: 150px;">
+          <label for="model">Model</label>
+          <input type="text" id="model" required>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+          <label for="vin">VIN (last 4 digits)</label>
+          <input type="text" id="vin" maxlength="4" pattern="\d{4}" title="4 digits" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 150px;">
+          <label for="tag">License Plate / Tag</label>
+          <input type="text" id="tag" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="odometer">Odometer Reading</label>
+        <input type="number" id="odometer" required>
+      </div>
+      <div class="form-group">
+        <label for="jobDescription">Job Description / Results</label>
+        <textarea id="jobDescription" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="cost">Cost ($)</label>
+        <input type="number" id="cost" step="0.01" required>
+      </div>
+      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" onclick="saveJob(true)" style="background-color: #28a745;">Save Record</button>
+        <button type="button" onclick="resetForm()" style="background-color: #6c757d;">Clear Form</button>
+      </div>
+    </form>
+    <p style="color: green; font-size: 14px;" id="saveStatus"></p>
+  </div>
+
+  <!-- DAILY VIEW -->
+  <div id="dailyView" class="view">
+    <h2>Daily View</h2>
+    <div class="date-filter" style="display: flex; align-items: center; gap: 10px;">
+      <button onclick="changeDailyDate(-1)">&larr; Previous Day</button>
+      <input type="date" id="dailyDate" onchange="renderDailyView()" style="width: auto;">
+      <button onclick="changeDailyDate(1)">Next Day &rarr;</button>
+    </div>
+    <div id="dailyContent" style="overflow-x: auto;"></div>
+  </div>
+
+  <!-- WEEKLY VIEW -->
+  <div id="weeklyView" class="view">
+    <h2>Weekly View</h2>
+    <div class="date-filter" style="display: flex; align-items: center; gap: 10px;">
+      <button onclick="changeWeeklyDate(-1)">&larr; Previous Week</button>
+      <input type="date" id="weeklyDate" onchange="renderWeeklyView()" style="width: auto;">
+      <button onclick="changeWeeklyDate(1)">Next Week &rarr;</button>
+    </div>
+    <div id="weeklyContent" style="overflow-x: auto;"></div>
+  </div>
+</div>
+
+<script>
+  let jobs = JSON.parse(localStorage.getItem('autoshop_jobs')) || [];
+  
+  // Set default dates
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('date').value = today;
+  document.getElementById('dailyDate').value = today;
+  document.getElementById('weeklyDate').value = today;
+
+  function showView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    
+    if (viewId === 'dailyView') renderDailyView();
+    if (viewId === 'weeklyView') renderWeeklyView();
+  }
+
+  // Autosave functionality
+  const form = document.getElementById('entryForm');
+  let saveTimeout;
+  
+  form.addEventListener('input', () => {
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(() => {
+      if (form.checkValidity()) {
+        saveJob(false);
+      }
+    }, 1000);
+  });
+  
+  let directoryHandle;
+
+  async function connectFolder() {
+    try {
+      directoryHandle = await window.showDirectoryPicker({
+        mode: 'readwrite'
+      });
+      document.getElementById('folderStatus').textContent = `Folder: Connected to "${directoryHandle.name}"`;
+      document.getElementById('connectBtn').textContent = 'Reconnect / Change Folder';
+      await loadDataFromFolder();
+    } catch (err) {
+      console.error(err);
+      alert("Folder access denied or cancelled.");
+    }
+  }
+
+  async function loadDataFromFolder() {
+    if (!directoryHandle) return;
+    
+    const newJobs = [];
+    for await (const entry of directoryHandle.values()) {
+      if (entry.kind === 'file' && entry.name.endsWith('.csv')) {
+        const file = await entry.getFile();
+        const text = await file.text();
+        const lines = text.split('\n').filter(l => l.trim());
+        if (lines.length < 2) continue;
+        
+        const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+        for (let i = 1; i < lines.length; i++) {
+          const row = parseCsvLine(lines[i]);
+          const job = {};
+          headers.forEach((header, index) => {
+            let val = row[index] || '';
+            if (val.startsWith('"') && val.endsWith('"')) {
+              val = val.substring(1, val.length - 1).replace(/""/g, '"');
+            }
+            if (header === 'cost') val = parseFloat(val) || 0;
+            job[header] = val;
+          });
+          if (job.id) newJobs.push(job);
+        }
+      }
+    }
+
+    // Merge new jobs into existing
+    newJobs.forEach(nj => {
+      const idx = jobs.findIndex(j => j.id === nj.id);
+      if (idx >= 0) jobs[idx] = nj;
+      else jobs.push(nj);
+    });
+    
+    localStorage.setItem('autoshop_jobs', JSON.stringify(jobs));
+    if (document.getElementById('dailyView').classList.contains('active')) renderDailyView();
+    if (document.getElementById('weeklyView').classList.contains('active')) renderWeeklyView();
+  }
+
+  function parseCsvLine(line) {
+    let p = 0, start = 0, inQuote = false;
+    const row = [];
+    while (p < line.length) {
+      if (line[p] === '"') inQuote = !inQuote;
+      else if (line[p] === ',' && !inQuote) {
+        row.push(line.substring(start, p));
+        start = p + 1;
+      }
+      p++;
+    }
+    row.push(line.substring(start));
+    return row;
+  }
+
+  async function saveToFolder(job) {
+    if (!directoryHandle) return;
+    
+    // We save one file per day for easy management
+    const fileName = `records_${job.date}.csv`;
+    let fileHandle;
+    try {
+      fileHandle = await directoryHandle.getFileHandle(fileName, { create: true });
+    } catch (e) {
+      console.error(e);
+      return;
+    }
+
+    // Get current jobs for this date from the folder file if it exists
+    const file = await fileHandle.getFile();
+    const text = await file.text();
+    const dayJobs = jobs.filter(j => j.date === job.date);
+
+    const headers = ["id", "date", "customerName", "year", "make", "model", "vin", "tag", "odometer", "jobDescription", "cost"];
+    let csvContent = headers.join(",") + "\n";
+    
+    dayJobs.forEach(dj => {
+      const row = headers.map(header => {
+        let val = dj[header] === undefined ? '' : dj[header].toString();
+        val = val.replace(/"/g, '""');
+        if (val.search(/("|,|\n)/g) >= 0) val = `"${val}"`;
+        return val;
+      });
+      csvContent += row.join(",") + "\n";
+    });
+
+    const writable = await fileHandle.createWritable();
+    await writable.write(csvContent);
+    await writable.close();
+  }
+
+  function saveJob(isManual = false) {
+    if (isManual && !form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const draftId = form.dataset.draftId || Date.now().toString();
+    form.dataset.draftId = draftId;
+    
+    const job = {
+      id: draftId,
+      date: document.getElementById('date').value,
+      customerName: document.getElementById('customerName').value,
+      year: document.getElementById('year').value,
+      make: document.getElementById('make').value,
+      model: document.getElementById('model').value,
+      vin: document.getElementById('vin').value,
+      tag: document.getElementById('tag').value,
+      odometer: document.getElementById('odometer').value,
+      jobDescription: document.getElementById('jobDescription').value,
+      cost: parseFloat(document.getElementById('cost').value) || 0
+    };
+
+    const existingIndex = jobs.findIndex(j => j.id === draftId);
+    if (existingIndex > -1) {
+      jobs[existingIndex] = job;
+    } else {
+      jobs.push(job);
+    }
+    
+    localStorage.setItem('autoshop_jobs', JSON.stringify(jobs));
+    
+    // Sync with folder if connected
+    if (directoryHandle) {
+      saveToFolder(job).catch(console.error);
+    }
+    
+    const status = document.getElementById('saveStatus');
+    if (isManual) {
+      alert('Record saved successfully!');
+      resetForm();
+    } else {
+      status.textContent = 'Autosaved at ' + new Date().toLocaleTimeString();
+      setTimeout(() => { if (status.textContent.includes('Autosaved')) status.textContent = ''; }, 3000);
+    }
+  }
+
+  function resetForm() {
+    form.reset();
+    document.getElementById('date').value = new Date().toISOString().split('T')[0];
+    delete form.dataset.draftId;
+    document.getElementById('saveStatus').textContent = '';
+  }
+
+  // Reset form for a new entry button in nav
+  document.querySelector('button[onclick="showView(\'entryView\')"]').addEventListener('click', resetForm);
+
+  function changeDailyDate(offset) {
+    const picker = document.getElementById('dailyDate');
+    const d = new Date(picker.value + 'T00:00:00');
+    d.setDate(d.getDate() + offset);
+    picker.value = d.toISOString().split('T')[0];
+    renderDailyView();
+  }
+
+  function changeWeeklyDate(offset) {
+    const picker = document.getElementById('weeklyDate');
+    const d = new Date(picker.value + 'T00:00:00');
+    d.setDate(d.getDate() + (offset * 7));
+    picker.value = d.toISOString().split('T')[0];
+    renderWeeklyView();
+  }
+
+  function changeEntryDate(offset) {
+    const picker = document.getElementById('date');
+    const d = new Date(picker.value + 'T00:00:00');
+    d.setDate(d.getDate() + offset);
+    picker.value = d.toISOString().split('T')[0];
+  }
+
+  function navRecord(offset) {
+    if (jobs.length === 0) {
+      alert("No records to navigate.");
+      return;
+    }
+    
+    // Sort jobs by date to ensure chronological navigation
+    const sortedJobs = [...jobs].sort((a, b) => a.date.localeCompare(b.date));
+    
+    let currentId = form.dataset.draftId;
+    let index = sortedJobs.findIndex(j => j.id === currentId);
+    
+    if (index === -1) {
+      // If adding a new record, go to the last one if moving back, or first if moving forward
+      index = offset > 0 ? 0 : sortedJobs.length - 1;
+    } else {
+      // Move through the list
+      index = (index + offset + sortedJobs.length) % sortedJobs.length;
+    }
+    
+    editJob(sortedJobs[index].id);
+  }
+
+  function editJob(id) {
+    const job = jobs.find(j => j.id === id);
+    if (!job) return;
+    
+    showView('entryView');
+    form.dataset.draftId = job.id;
+    document.getElementById('date').value = job.date;
+    document.getElementById('customerName').value = job.customerName;
+    document.getElementById('year').value = job.year;
+    document.getElementById('make').value = job.make;
+    document.getElementById('model').value = job.model;
+    document.getElementById('vin').value = job.vin;
+    document.getElementById('tag').value = job.tag;
+    document.getElementById('odometer').value = job.odometer;
+    document.getElementById('jobDescription').value = job.jobDescription;
+    document.getElementById('cost').value = job.cost;
+    
+    document.getElementById('saveStatus').textContent = 'Editing existing record...';
+  }
+
+  function renderDailyView() {
+    const dateStr = document.getElementById('dailyDate').value;
+    const dailyJobs = jobs.filter(j => j.date === dateStr);
+    
+    let html = `<table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>VIN/Tag</th>
+          <th>Job</th>
+          <th>Cost</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>`;
+    
+    let total = 0;
+    dailyJobs.forEach(job => {
+      total += job.cost;
+      html += `<tr>
+        <td>${job.customerName}</td>
+        <td>${job.year} ${job.make} ${job.model}</td>
+        <td>VIN: ${job.vin}<br>Tag: ${job.tag}</td>
+        <td>${job.jobDescription}</td>
+        <td>$${job.cost.toFixed(2)}</td>
+        <td><button onclick="editJob('${job.id}')" style="background-color: #ffc107; color: black; padding: 5px 10px; font-size: 14px;">Edit</button></td>
+      </tr>`;
+    });
+    
+    if (dailyJobs.length === 0) {
+      html += `<tr><td colspan="6" style="text-align:center;">No records for this date.</td></tr>`;
+    }
+    
+    html += `</tbody></table>`;
+    html += `<div class="totals">Daily Total: $${total.toFixed(2)}</div>`;
+    
+    document.getElementById('dailyContent').innerHTML = html;
+  }
+
+  function getWeekStartEnd(dateStr) {
+    const d = new Date(dateStr);
+    // Use local time day to match
+    const day = d.getDay();
+    // In JS, getDay() returns 0 for Sunday, 1 for Monday...
+    const diff = d.getDate() - day; // Start from Sunday
+    const start = new Date(d.setDate(diff));
+    const end = new Date(d.setDate(start.getDate() + 6));
+    return { start, end };
+  }
+
+  function renderWeeklyView() {
+    const dateStr = document.getElementById('weeklyDate').value;
+    if (!dateStr) return;
+    
+    // We adjust date string timezone issue by replacing - with /
+    const parts = dateStr.split('-');
+    const localDateStr = `${parts[0]}/${parts[1]}/${parts[2]}`;
+    const d = new Date(localDateStr);
+    
+    const day = d.getDay();
+    const start = new Date(d);
+    start.setDate(d.getDate() - day);
+    const end = new Date(d);
+    end.setDate(d.getDate() + (6 - day));
+    
+    // Format to YYYY-MM-DD local
+    const toIsoLocal = (dateObj) => {
+      const offset = dateObj.getTimezoneOffset() * 60000;
+      const localISOTime = (new Date(dateObj - offset)).toISOString().slice(0, 10);
+      return localISOTime;
+    };
+    
+    const startStr = toIsoLocal(start);
+    const endStr = toIsoLocal(end);
+    
+    const weeklyJobs = jobs.filter(j => j.date >= startStr && j.date <= endStr);
+    
+    const grouped = {};
+    weeklyJobs.forEach(job => {
+      if (!grouped[job.date]) grouped[job.date] = [];
+      grouped[job.date].push(job);
+    });
+
+    const sortedDates = Object.keys(grouped).sort();
+    
+    let html = '';
+    let grandTotal = 0;
+
+    sortedDates.forEach(d => {
+      let dailyTotal = 0;
+      html += `<h3>${d}</h3>`;
+      html += `<table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>`;
+      
+      grouped[d].forEach(job => {
+        dailyTotal += job.cost;
+        html += `<tr>
+          <td>${job.customerName}</td>
+          <td>${job.year} ${job.make} ${job.model}</td>
+          <td>$${job.cost.toFixed(2)}</td>
+        </tr>`;
+      });
+      
+      html += `</tbody></table>`;
+      html += `<div style="text-align: right; font-weight: bold; margin-bottom: 20px;">Day Total: $${dailyTotal.toFixed(2)}</div>`;
+      grandTotal += dailyTotal;
+    });
+
+    if (sortedDates.length === 0) {
+      html = `<p>No records for this week (${startStr} to ${endStr}).</p>`;
+    }
+
+    html += `<div class="totals" style="color: var(--primary-color);">Weekly Grand Total: $${grandTotal.toFixed(2)}</div>`;
+    
+    document.getElementById('weeklyContent').innerHTML = html;
+  }
+
+  function exportCSV() {
+    if (jobs.length === 0) {
+      alert("No data to export");
+      return;
+    }
+    
+    const headers = ["id", "date", "customerName", "year", "make", "model", "vin", "tag", "odometer", "jobDescription", "cost"];
+    let csvContent = headers.join(",") + "\n";
+    
+    jobs.forEach(job => {
+      const row = headers.map(header => {
+        let val = job[header] === undefined ? '' : job[header].toString();
+        val = val.replace(/"/g, '""');
+        if (val.search(/("|,|\n)/g) >= 0) val = `"${val}"`;
+        return val;
+      });
+      csvContent += row.join(",") + "\n";
+    });
+    
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", "autoshop_jobs.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function importCSV(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      const lines = text.split('\n').filter(line => line.trim() !== '');
+      if (lines.length < 2) return;
+      
+      const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+      
+      const newJobs = [];
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i];
+        let p = 0;
+        let start = 0;
+        let inQuote = false;
+        const row = [];
+        while (p < line.length) {
+          if (line[p] === '"') {
+            inQuote = !inQuote;
+          } else if (line[p] === ',' && !inQuote) {
+            row.push(line.substring(start, p));
+            start = p + 1;
+          }
+          p++;
+        }
+        row.push(line.substring(start));
+        
+        const job = {};
+        headers.forEach((header, index) => {
+          let val = row[index] || '';
+          if (val.startsWith('"') && val.endsWith('"')) {
+            val = val.substring(1, val.length - 1).replace(/""/g, '"');
+          }
+          if (header === 'cost') val = parseFloat(val) || 0;
+          job[header] = val;
+        });
+        if (!job.id) job.id = Date.now().toString() + Math.random().toString();
+        newJobs.push(job);
+      }
+      
+      newJobs.forEach(nj => {
+        const idx = jobs.findIndex(j => j.id === nj.id);
+        if (idx >= 0) jobs[idx] = nj;
+        else jobs.push(nj);
+      });
+      
+      localStorage.setItem('autoshop_jobs', JSON.stringify(jobs));
+      alert(`Imported ${newJobs.length} records successfully.`);
+      if (document.getElementById('dailyView').classList.contains('active')) renderDailyView();
+      if (document.getElementById('weeklyView').classList.contains('active')) renderWeeklyView();
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+</script>
+
+</body>
+</html>

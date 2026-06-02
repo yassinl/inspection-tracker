@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1780113600,2026-05-30,Emily Davis,2017,Jeep,Compass,1364,RSA9WE,79545,Coolant Flush,444.60
+1780113601,2026-05-30,Linda Moore,2007,Jeep,Grand Cherokee,1708,XFW4G2,123765,Oil Change,438.31
+1780113602,2026-05-30,Patricia Harris,2009,Toyota,RAV4,6868,37F4AC,121923,Coolant Flush,69.89
+1780113603,2026-05-30,Matthew White,2001,Nissan,Sentra,6446,YYZZIH,153156,Wheel Alignment,429.87
+1780113604,2026-05-30,James Anderson,2015,Hyundai,Sonata,3217,WUIXFR,6506,Coolant Flush,370.34

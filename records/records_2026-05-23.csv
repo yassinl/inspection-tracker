@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779508800,2026-05-23,David Taylor,2020,Chevrolet,Traverse,1048,4TJ5V1,129044,Tire Rotation,120.98
+1779508801,2026-05-23,David Taylor,2014,Toyota,Tacoma,4228,2IX0PP,26573,Coolant Flush,160.14
+1779508802,2026-05-23,Patricia Harris,2021,Nissan,Rogue,5576,4FJ087,71397,Tire Rotation,130.32
+1779508803,2026-05-23,Barbara Jackson,2014,Jeep,Cherokee,9620,LF38RM,137828,Wheel Alignment,46.33
+1779508804,2026-05-23,Patricia Harris,2013,Jeep,Compass,8925,COIMHA,94014,Battery Replacement,181.78

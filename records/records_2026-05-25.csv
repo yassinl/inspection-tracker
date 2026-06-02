@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779681600,2026-05-25,Michael Wilson,2001,Toyota,Camry,2035,EAGBZ3,56134,Oil Change,485.02
+1779681601,2026-05-25,David Taylor,2025,Nissan,Sentra,1475,1NPPKS,141359,Tire Rotation,233.24
+1779681602,2026-05-25,Linda Moore,2018,Honda,Pilot,1787,3OQCQQ,65577,Spark Plug Replacement,283.30
+1779681603,2026-05-25,Sarah Miller,2017,Hyundai,Sonata,1250,QBV2W1,86266,Brake Pad Replacement,386.50
+1779681604,2026-05-25,Robert Brown,2017,Honda,Civic,6376,OCEY92,114731,Annual Inspection - Fail,138.51

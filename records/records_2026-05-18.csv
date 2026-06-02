@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779076800,2026-05-18,Michael Wilson,2020,Toyota,Camry,2406,SDSUD5,17853,Battery Replacement,175.91
+1779076801,2026-05-18,Joshua Martin,2022,Hyundai,Santa Fe,2977,0ADSAN,131975,Air Filter Replacement,390.51
+1779076802,2026-05-18,Robert Brown,2012,Chevrolet,Tahoe,9190,9NPA08,108597,Coolant Flush,94.62
+1779076803,2026-05-18,Michael Wilson,2003,Nissan,Frontier,5330,51GPWX,55544,Brake Pad Replacement,84.86
+1779076804,2026-05-18,Linda Moore,2016,Hyundai,Tucson,5749,21CJHV,1842,Annual Inspection - Pass,214.55

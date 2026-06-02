@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778990400,2026-05-17,Jane Smith,2012,Jeep,Cherokee,6422,542RSS,133679,Spark Plug Replacement,53.36
+1778990401,2026-05-17,Barbara Jackson,2003,Hyundai,Santa Fe,8591,KL4WBV,82483,Annual Inspection - Fail,277.89
+1778990402,2026-05-17,Thomas Thomas,2005,Toyota,Highlander,5683,YSJKGC,42083,Brake Pad Replacement,185.80
+1778990403,2026-05-17,Jane Smith,2004,Nissan,Pathfinder,4362,9IH3OW,53452,Brake Pad Replacement,66.11
+1778990404,2026-05-17,Emily Davis,2025,Honda,CR-V,4098,SA0GW9,48275,Tire Rotation,107.63

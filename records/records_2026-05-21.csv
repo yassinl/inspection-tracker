@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779336000,2026-05-21,Sarah Miller,2016,Chevrolet,Tahoe,5842,SY3H3Z,130626,Brake Pad Replacement,461.45
+1779336001,2026-05-21,Michael Wilson,2023,Nissan,Frontier,7279,NEA8PH,2178,Spark Plug Replacement,114.87
+1779336002,2026-05-21,James Anderson,2014,Jeep,Wrangler,6623,IP9A0R,112551,Coolant Flush,421.67
+1779336003,2026-05-21,Linda Moore,2021,Hyundai,Sonata,5381,BG70L9,24041,Wheel Alignment,173.54
+1779336004,2026-05-21,Jane Smith,2019,Hyundai,Elantra,2793,5X4DRF,139671,Tire Rotation,296.78

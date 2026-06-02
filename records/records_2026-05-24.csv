@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779595200,2026-05-24,Thomas Thomas,2012,Hyundai,Santa Fe,3463,PPHF87,20698,Annual Inspection - Fail,446.32
+1779595201,2026-05-24,Joshua Martin,2019,Toyota,Tacoma,3936,47915Q,56812,Wheel Alignment,370.50
+1779595202,2026-05-24,Patricia Harris,2012,Jeep,Grand Cherokee,5637,DV2RCN,55920,Wheel Alignment,157.49
+1779595203,2026-05-24,Christopher Lee,2012,Chevrolet,Traverse,3476,1U5R44,189855,Wheel Alignment,465.55
+1779595204,2026-05-24,Robert Brown,2011,Jeep,Wrangler,3491,RM6TRH,194536,Coolant Flush,68.85

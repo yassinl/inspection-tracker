@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779249600,2026-05-20,Barbara Jackson,2004,Honda,Civic,3178,LHR0RI,63865,Battery Replacement,308.83
+1779249601,2026-05-20,Patricia Harris,2021,Toyota,Camry,9939,BZL4JJ,139651,Spark Plug Replacement,266.44
+1779249602,2026-05-20,Matthew White,2019,Chevrolet,Silverado,8089,KGF79D,47834,Oil Change,142.73
+1779249603,2026-05-20,Emily Davis,2013,Hyundai,Elantra,3914,6IQG0Q,32945,Air Filter Replacement,422.47
+1779249604,2026-05-20,Christopher Lee,2008,Chevrolet,Silverado,7511,2TQ29T,175429,Annual Inspection - Pass,339.50

@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779422400,2026-05-22,Michael Wilson,2006,Hyundai,Tucson,5127,6L1G2L,28639,Wheel Alignment,364.35
+1779422401,2026-05-22,Linda Moore,2004,Ford,Mustang,7514,LH90NH,39131,Oil Change,268.99
+1779422402,2026-05-22,Patricia Harris,2005,Toyota,Tacoma,7046,JB2IQ4,54461,Wheel Alignment,369.18
+1779422403,2026-05-22,James Anderson,2000,Nissan,Pathfinder,2906,CLGIO7,78038,Tire Rotation,490.48
+1779422404,2026-05-22,Robert Brown,2022,Chevrolet,Malibu,5242,EL4VNL,44237,Brake Pad Replacement,263.99

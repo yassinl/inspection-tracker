@@ -1,0 +1,4 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1717228800000,2026-06-01,Bob Wilson,2015,Ford,F-150,9012,TRK-9012,110000,Tire Rotation and Safety Check,85.50
+1717228900000,2026-06-01,Alice Johnson,2022,Tesla,Model 3,3456,EV-3456,15000,Inspection - Pass,45.00
+1717229000000,2026-06-01,Charlie Brown,2012,Subaru,Outback,7890,SUB-7890,145000,Exhaust Repair,320.00

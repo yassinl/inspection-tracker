@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779768000,2026-05-26,Matthew White,2004,Chevrolet,Malibu,5201,5B6UBP,175663,Annual Inspection - Pass,170.61
+1779768001,2026-05-26,Emily Davis,2020,Nissan,Sentra,2796,32GN4P,197890,Annual Inspection - Fail,219.44
+1779768002,2026-05-26,Matthew White,2009,Hyundai,Elantra,7705,MTU6WT,81523,Coolant Flush,410.62
+1779768003,2026-05-26,David Taylor,2019,Nissan,Altima,6900,FXNAD9,2479,Spark Plug Replacement,354.86
+1779768004,2026-05-26,Matthew White,2004,Chevrolet,Traverse,7238,2HPMPQ,16369,Brake Pad Replacement,54.33

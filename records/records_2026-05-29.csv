@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1780027200,2026-05-29,Thomas Thomas,2009,Honda,Civic,5743,OTF947,186155,Oil Change,348.81
+1780027201,2026-05-29,Robert Brown,2025,Toyota,RAV4,9673,D237E7,168885,Tire Rotation,490.74
+1780027202,2026-05-29,David Taylor,2005,Toyota,Corolla,2153,EHXB1Y,1174,Air Filter Replacement,309.56
+1780027203,2026-05-29,James Anderson,2012,Jeep,Cherokee,5862,T1OW4Z,131531,Battery Replacement,355.57
+1780027204,2026-05-29,Joshua Martin,2016,Hyundai,Santa Fe,5356,ME9M73,70357,Annual Inspection - Fail,255.36

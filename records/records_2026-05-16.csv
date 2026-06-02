@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1778904000,2026-05-16,Joshua Martin,2010,Toyota,Tacoma,8067,BW6GLU,33430,Air Filter Replacement,160.63
+1778904001,2026-05-16,John Doe,2013,Hyundai,Sonata,2312,7YPY3G,42444,Tire Rotation,315.05
+1778904002,2026-05-16,Patricia Harris,2010,Chevrolet,Traverse,3668,K4X9XX,164651,Annual Inspection - Fail,236.20
+1778904003,2026-05-16,Jane Smith,2010,Nissan,Altima,9662,Z95IRC,24180,Coolant Flush,317.21
+1778904004,2026-05-16,Sarah Miller,2016,Honda,Pilot,2629,KG5D0C,40542,Oil Change,415.55

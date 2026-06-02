@@ -1,0 +1,6 @@
+id,date,customerName,year,make,model,vin,tag,odometer,jobDescription,cost
+1779854400,2026-05-27,Barbara Jackson,2005,Chevrolet,Traverse,4264,QMO0HU,138150,Air Filter Replacement,320.48
+1779854401,2026-05-27,Linda Moore,2020,Ford,Fusion,7686,1U9NHL,88988,Battery Replacement,292.50
+1779854402,2026-05-27,Christopher Lee,2017,Nissan,Frontier,8936,Z7I46J,135484,Brake Pad Replacement,179.75
+1779854403,2026-05-27,Emily Davis,2020,Chevrolet,Traverse,4868,RI52F1,181760,Brake Pad Replacement,398.97
+1779854404,2026-05-27,John Doe,2010,Jeep,Cherokee,9598,WH5M8W,144048,Annual Inspection - Pass,111.62
